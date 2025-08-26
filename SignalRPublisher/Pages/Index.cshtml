@@ -1,0 +1,233 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Score Publisher";
+}
+
+<div class="container mt-4">
+    <h1 class="display-4 text-center mb-4">SignalR Score Publisher</h1>
+    
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Quick Cricket Score</h5>
+                </div>
+                <div class="card-body text-center">
+                    <button id="publishSampleCricket" class="btn btn-success btn-lg">Publish Sample Cricket Score</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Quick Football Score</h5>
+                </div>
+                <div class="card-body text-center">
+                    <button id="publishSampleFootball" class="btn btn-primary btn-lg">Publish Sample Football Score</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cricket Score Form -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Custom Cricket Score</h5>
+        </div>
+        <div class="card-body">
+            <form id="cricketForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="cricketBatsman" class="form-label">Batsman</label>
+                            <input type="text" class="form-control" id="cricketBatsman" placeholder="e.g., Virat Kohli" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cricketBowler" class="form-label">Bowler</label>
+                            <input type="text" class="form-control" id="cricketBowler" placeholder="e.g., James Anderson" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cricketRuns" class="form-label">Runs</label>
+                            <input type="number" class="form-control" id="cricketRuns" placeholder="0" min="0" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="cricketWickets" class="form-label">Wickets</label>
+                            <input type="number" class="form-control" id="cricketWickets" placeholder="0" min="0" max="10" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cricketOver" class="form-label">Over</label>
+                            <input type="text" class="form-control" id="cricketOver" placeholder="e.g., 15.3" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cricketCommentary" class="form-label">Commentary</label>
+                            <textarea class="form-control" id="cricketCommentary" rows="3" placeholder="Match commentary..." required></textarea>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Publish Cricket Score</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Football Score Form -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Custom Football Score</h5>
+        </div>
+        <div class="card-body">
+            <form id="footballForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="footballHomeTeam" class="form-label">Home Team</label>
+                            <input type="text" class="form-control" id="footballHomeTeam" placeholder="e.g., Manchester United" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="footballAwayTeam" class="form-label">Away Team</label>
+                            <input type="text" class="form-control" id="footballAwayTeam" placeholder="e.g., Liverpool" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="footballHomeGoals" class="form-label">Home Goals</label>
+                            <input type="number" class="form-control" id="footballHomeGoals" placeholder="0" min="0" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="footballAwayGoals" class="form-label">Away Goals</label>
+                            <input type="number" class="form-control" id="footballAwayGoals" placeholder="0" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="footballMinute" class="form-label">Minute</label>
+                            <input type="text" class="form-control" id="footballMinute" placeholder="e.g., 45', 90+2'" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="footballScorer" class="form-label">Scorer (optional)</label>
+                            <input type="text" class="form-control" id="footballScorer" placeholder="e.g., Marcus Rashford">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="footballCommentary" class="form-label">Commentary</label>
+                    <textarea class="form-control" id="footballCommentary" rows="3" placeholder="Match commentary..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publish Football Score</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="statusMessage" class="alert" style="display: none;"></div>
+</div>
+
+<script>
+    // Sample score publishers
+    document.getElementById('publishSampleCricket').addEventListener('click', async function() {
+        try {
+            const response = await fetch('/api/publisher/cricket/sample', { 
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            const result = await response.json();
+            showStatus(result.success, 'Cricket', 'sample', result.message);
+        } catch (error) {
+            console.error('Error:', error);
+            showStatus(false, 'Cricket', 'sample', 'Network error occurred');
+        }
+    });
+
+    document.getElementById('publishSampleFootball').addEventListener('click', async function() {
+        try {
+            const response = await fetch('/api/publisher/football/sample', { 
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            const result = await response.json();
+            showStatus(result.success, 'Football', 'sample', result.message);
+        } catch (error) {
+            console.error('Error:', error);
+            showStatus(false, 'Football', 'sample', 'Network error occurred');
+        }
+    });
+
+    // Custom cricket score form
+    document.getElementById('cricketForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const cricketScore = {
+            batsman: document.getElementById('cricketBatsman').value,
+            bowler: document.getElementById('cricketBowler').value,
+            runs: parseInt(document.getElementById('cricketRuns').value),
+            wickets: parseInt(document.getElementById('cricketWickets').value),
+            over: document.getElementById('cricketOver').value,
+            commentary: document.getElementById('cricketCommentary').value
+        };
+
+        try {
+            const response = await fetch('/api/publisher/cricket', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(cricketScore)
+            });
+
+            const result = await response.json();
+            showStatus(result.success, 'Cricket', 'custom', result.message);
+            if (result.success) this.reset();
+        } catch (error) {
+            console.error('Error:', error);
+            showStatus(false, 'Cricket', 'custom', 'Network error occurred');
+        }
+    });
+
+    // Custom football score form
+    document.getElementById('footballForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const footballScore = {
+            homeTeam: document.getElementById('footballHomeTeam').value,
+            awayTeam: document.getElementById('footballAwayTeam').value,
+            homeGoals: parseInt(document.getElementById('footballHomeGoals').value),
+            awayGoals: parseInt(document.getElementById('footballAwayGoals').value),
+            minute: document.getElementById('footballMinute').value,
+            scorer: document.getElementById('footballScorer').value,
+            commentary: document.getElementById('footballCommentary').value
+        };
+
+        try {
+            const response = await fetch('/api/publisher/football', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(footballScore)
+            });
+
+            const result = await response.json();
+            showStatus(result.success, 'Football', 'custom', result.message);
+            if (result.success) this.reset();
+        } catch (error) {
+            console.error('Error:', error);
+            showStatus(false, 'Football', 'custom', 'Network error occurred');
+        }
+    });
+
+    function showStatus(success, sport, type, message) {
+        const statusDiv = document.getElementById('statusMessage');
+        const displayMessage = message || (success 
+            ? `✅ ${sport} ${type} score published successfully!`
+            : `❌ Failed to publish ${sport} ${type} score. Please check if the hub is running.`);
+        
+        statusDiv.className = success ? 'alert alert-success' : 'alert alert-danger';
+        statusDiv.textContent = displayMessage;
+        statusDiv.style.display = 'block';
+        
+        setTimeout(() => {
+            statusDiv.style.display = 'none';
+        }, 5000);
+    }
+</script>

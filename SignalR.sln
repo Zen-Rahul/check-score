@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalRClientApp", "SignalRClientApp\SignalRClientApp.csproj", "{B05F9729-D159-D2BE-0D5A-60D24A2801D8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalRHubApp", "SignalRHubApp\SignalRHubApp.csproj", "{21626358-2452-AAC2-999D-0D8DBDF2C018}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalRWebClient", "SignalRWebClient\SignalRWebClient.csproj", "{B7AA533D-2A65-74A6-638D-5EC7EC219D86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalRPublisher", "SignalRPublisher\SignalRPublisher.csproj", "{4FA990FC-3E45-EA20-9B24-1891A56E82C0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B05F9729-D159-D2BE-0D5A-60D24A2801D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B05F9729-D159-D2BE-0D5A-60D24A2801D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B05F9729-D159-D2BE-0D5A-60D24A2801D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B05F9729-D159-D2BE-0D5A-60D24A2801D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21626358-2452-AAC2-999D-0D8DBDF2C018}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21626358-2452-AAC2-999D-0D8DBDF2C018}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21626358-2452-AAC2-999D-0D8DBDF2C018}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21626358-2452-AAC2-999D-0D8DBDF2C018}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7AA533D-2A65-74A6-638D-5EC7EC219D86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7AA533D-2A65-74A6-638D-5EC7EC219D86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7AA533D-2A65-74A6-638D-5EC7EC219D86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7AA533D-2A65-74A6-638D-5EC7EC219D86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4FA990FC-3E45-EA20-9B24-1891A56E82C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FA990FC-3E45-EA20-9B24-1891A56E82C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FA990FC-3E45-EA20-9B24-1891A56E82C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FA990FC-3E45-EA20-9B24-1891A56E82C0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {30929925-B4E8-4882-B70A-018D6ACCAB75}
+	EndGlobalSection
+EndGlobal
